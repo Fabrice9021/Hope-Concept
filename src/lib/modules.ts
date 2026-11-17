@@ -5,7 +5,7 @@ export const teamRoles: Role[] = ['admin', 'gestionnaire', 'photographe'];
 export const modules = [
   { path: '', title: 'Vue d’ensemble', icon: LayoutDashboard, roles: teamRoles, step: 0, description: 'Votre point de départ pour piloter le studio.' },
   { path: 'materiel', title: 'Matériel', icon: Camera, roles: teamRoles, step: 1, description: 'Inventaire, état du matériel, historique et valorisation du patrimoine.' },
-  { path: 'finances', title: 'Finances', icon: Wallet, roles: ['admin', 'gestionnaire'] as Role[], step: 2, description: 'Transactions USD/CDF, charges, budgets et épargne. Le gestionnaire disposera d’un accès en lecture seule.' },
+  { path: 'finances', title: 'Finances', icon: Wallet, roles: ['admin', 'gestionnaire'] as Role[], step: 2, description: 'Transactions USD/CDF, charges, budgets et épargne. Le gestionnaire dispose d’un accès en lecture seule.' },
   { path: 'equipe', title: 'Capital humain', icon: UsersRound, roles: ['admin'] as Role[], step: 3, description: 'Équipe, rémunérations, paie et participation aux prestations.' },
   { path: 'clients', title: 'Clients', icon: ContactRound, roles: ['admin', 'gestionnaire'] as Role[], step: 4, description: 'Comptes clients, coordonnées, consentements et suivi des prestations.' },
   { path: 'reservations', title: 'Réservations', icon: CalendarDays, roles: ['admin', 'gestionnaire'] as Role[], step: 4, description: 'Catalogue, calendrier, demandes de réservation et paiements.' },

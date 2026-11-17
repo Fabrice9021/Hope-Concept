@@ -9,6 +9,10 @@ import PublicLayout from '@/components/PublicLayout';
 import AdminLayout from '@/components/AdminLayout';
 import ClientLayout from '@/components/ClientLayout';
 import Index from '@/pages/Index';
+import Studio from '@/pages/Studio';
+import EquipmentList from '@/pages/EquipmentList';
+import EquipmentDetail from '@/pages/EquipmentDetail';
+import Finances from '@/pages/Finances';
 import Login from '@/pages/Login';
 import AuthCallback from '@/pages/AuthCallback';
 import { ForgotPassword, ResetPassword } from '@/pages/PasswordPages';
@@ -24,6 +28,7 @@ export default function App() {
   return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><Routes>
     <Route element={<PublicLayout />}>
       <Route path="/" element={<Index />} />
+      <Route path="/studio" element={<Studio />} />
       <Route path="/admin/login" element={<Login />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
       <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
@@ -43,7 +48,10 @@ export default function App() {
     </Route>
     <Route path="/admin" element={<AccessGuard roles={teamRoles}><AdminLayout /></AccessGuard>}>
       <Route index element={<AdminHome />} />
-      {modules.filter(module => module.path).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
+      <Route path="materiel" element={<EquipmentList />} />
+      <Route path="materiel/:id" element={<EquipmentDetail />} />
+      <Route path="finances" element={<AccessGuard roles={['admin','gestionnaire']}><Finances /></AccessGuard>} />
+      {modules.filter(module => module.path && !['materiel','finances'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
     </Route>
   </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }

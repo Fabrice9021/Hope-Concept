@@ -23,9 +23,19 @@ Dans Authentication → URL Configuration → Redirect URLs, autorisez les URLs 
 
 ## Périmètre livré
 
-Thème clair/sombre, site public de présentation, layouts des quatre espaces, navigation responsive, authentification de l’équipe, récupération de mot de passe, profils et accès par rôle.
+Étapes 0 à 2 : thème clair/sombre, portail d’accès sur `/`, site vitrine séparé sur `/studio`, layouts des quatre espaces, authentification de l’équipe, récupération de mot de passe, profils et accès par rôle.
 
-Les pages client et événement ne donnent accès à aucune donnée privée. Les modules 1 à 7, la connexion PIN, la livraison, la reconnaissance faciale et l’installation PWA ne sont pas encore développés. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
+Module Matériel opérationnel sur `/admin/materiel` : 14 catégories et 11 équipements initiaux, cartes/tableau, recherche et filtres, fiches, fournisseurs, photos compressées et prise de photo, justificatifs privés, affectation aux comptes équipe, amortissement linéaire, journal automatique, interventions payantes, QR imprimables, CSV et impression PDF.
+
+Le bucket privé `equipment-photos` contient les photos et factures ; les colonnes `photos` et `facture_url` stockent des chemins, convertis en URLs signées à l’affichage. Les utilisateurs admin/gestionnaire peuvent écrire ; les photographes peuvent uniquement consulter. `hope_team_directory` expose uniquement les noms et identifiants des comptes équipe pour les affectations ; le rattachement aux membres sans compte viendra au module Capital humain.
+
+Module Finances opérationnel sur `/admin/finances` : journal USD/CDF et reçus privés (`receipts`), budgets, charges, épargne, patrimoine, rapports mensuels/annuels et CSV/PDF. Admin écrit, gestionnaire lit, photographe/client n’ont aucun accès. Aucun taux ni mouvement fictif n’est initialisé. Configurer un taux réel dans « Taux USD/CDF » pour saisir du CDF ; son effet s’étend jusqu’au prochain taux. `transactions.montant_usd` et `taux_utilise` sont calculés côté base et figés sauf modification du montant/date/devise d’une écriture manuelle.
+
+`hope_add_equipment_event` prend maintenant `p_mode` en plus des six paramètres initiaux. Une réparation payante et sa transaction de sortie sont créées atomiquement. `hope_post_repair` permet de reprendre les réparations antérieures marquées `finance_pending`, puis remplit `transaction_id` et désactive ce marqueur. `hope_post_acquisition` crée un achat sur confirmation admin depuis la fiche ou le patrimoine. Le couple `(source_type, source_id)` est unique : réutiliser cet invariant pour la paie (`remuneration`) et les paiements de réservation (`booking`). Les colonnes `membre_id`/`client_id` attendent les tables propres au studio ; ne jamais référencer la table `clients` de l’autre application.
+
+L’épargne reste en devises réelles : un dépôt requiert un solde suffisant dans sa caisse/devise et un retrait requiert une réserve suffisante dans sa devise. Les transferts sont sérialisés côté base. `hope_transfer_month_savings(p_month,p_mode,p_devise)` propose le pourcentage d’un mois terminé, comptabilisé aujourd’hui, une fois par mois. Les écritures d’épargne se corrigent par mouvements inverses et les écritures liées sont protégées. La caisse historique USD est la somme des équivalents figés ; les soldes natifs USD/CDF sont également affichés. La valeur USD actuelle de l’épargne utilise les réserves natives et le taux du jour, sans fausse conversion entre caisses.
+
+Les pages client et événement ne donnent accès à aucune donnée privée. Les modules 3 à 7, la connexion PIN, la livraison, la reconnaissance faciale et l’installation PWA restent à développer dans l’ordre. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
 
 ## Vérification manuelle
 

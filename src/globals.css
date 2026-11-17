@@ -28,6 +28,10 @@
     --radius: 1rem;
     --gold: 42 65% 67%;
     --navy: 211 42% 12%;
+    --finance-income: 164 56% 38%;
+    --finance-expense: 18 73% 53%;
+    --finance-blue: 205 64% 55%;
+    --finance-purple: 264 45% 58%;
   }
   .dark {
     --background: 211 42% 9%;

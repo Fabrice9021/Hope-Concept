@@ -17,3 +17,13 @@ Available packages and libraries:
 - You ALREADY have ALL the shadcn/ui components and their dependencies installed. So you don't need to install them again.
 - You have ALL the necessary Radix UI components installed.
 - Use prebuilt components from the shadcn/ui library after importing them. Note that these files shouldn't be edited, so make new components if you need to change them.
+
+# HOPE CONCEPT conventions
+
+- French UI. `/` is the application access portal; `/studio` is the separate marketing site. Team access is `/admin/login`; client and event access must clearly indicate availability until implemented.
+- Supabase is shared with an unrelated app. Never overwrite its tables or functions (especially existing `clients` and `current_user_role`). Studio authorization uses `profiles` and `hope_current_role`; inspect collisions before adding modules.
+- Equipment photos/invoices and finance receipts are private storage paths, rendered through signed URLs. Equipment: admin/gestionnaire write, photographe reads. Finance: admin writes, gestionnaire reads, no client/photographe access.
+- Financial conversions use `exchange_rates`; transaction USD amounts/rates are server-calculated snapshots. Display native USD/CDF cash balances separately. Savings deposits/withdrawals require funds in the same real currency.
+- Linked ledger entries are unique by `(source_type, source_id)` and protected. Payroll must reuse remuneration IDs; booking payments must use individual payment IDs (not booking IDs) to support installments. Preserve atomic side effects and avoid duplicate payments.
+- Preserve Vite `resolve.dedupe` for React/React DOM: Supabase Auth UI otherwise loads a second React copy.
+- See `HOPE_SETUP.md` for first-admin provisioning and cross-module integration requirements.
