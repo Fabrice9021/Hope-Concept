@@ -1,27 +1,49 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from 'next-themes';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { Toaster } from '@/components/ui/sonner';
+import { SessionContextProvider } from '@/components/SessionContext';
+import { AccessGuard } from '@/components/AccessGuard';
+import PublicLayout from '@/components/PublicLayout';
+import AdminLayout from '@/components/AdminLayout';
+import ClientLayout from '@/components/ClientLayout';
+import Index from '@/pages/Index';
+import Login from '@/pages/Login';
+import AuthCallback from '@/pages/AuthCallback';
+import { ForgotPassword, ResetPassword } from '@/pages/PasswordPages';
+import AdminHome, { ModuleIntro } from '@/pages/AdminHome';
+import ClientSpace from '@/pages/ClientSpace';
+import EventSpace, { EventLayout, EventEntry } from '@/pages/EventSpace';
+import Privacy from '@/pages/Privacy';
+import NotFound from '@/pages/NotFound';
+import { modules, teamRoles } from '@/lib/modules';
 
 const queryClient = new QueryClient();
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+export default function App() {
+  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><Routes>
+    <Route element={<PublicLayout />}>
+      <Route path="/" element={<Index />} />
+      <Route path="/admin/login" element={<Login />} />
+      <Route path="/auth/callback" element={<AuthCallback />} />
+      <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/client/login" element={<ClientSpace section="login" />} />
+      <Route path="/client" element={<ClientLayout />}>
+        <Route index element={<ClientSpace />} />
+        <Route path="albums" element={<ClientSpace section="albums" />} />
+        <Route path="profil" element={<ClientSpace section="profil" />} />
+      </Route>
+      <Route element={<EventLayout />}>
+        <Route path="/evenement" element={<EventEntry />} />
+        <Route path="/e/:code" element={<EventSpace />} />
+      </Route>
+      <Route path="/confidentialite" element={<Privacy />} />
+      <Route path="*" element={<NotFound />} />
+    </Route>
+    <Route path="/admin" element={<AccessGuard roles={teamRoles}><AdminLayout /></AccessGuard>}>
+      <Route index element={<AdminHome />} />
+      {modules.filter(module => module.path).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
+    </Route>
+  </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
+}
