@@ -23,6 +23,7 @@ import ClientSpace from '@/pages/ClientSpace';
 import ClientLogin from '@/pages/ClientLogin';
 import Clients from '@/pages/Clients';
 import Bookings from '@/pages/Bookings';
+import Deliveries from '@/pages/Deliveries';
 import EventSpace, { EventLayout, EventEntry } from '@/pages/EventSpace';
 import Privacy from '@/pages/Privacy';
 import NotFound from '@/pages/NotFound';
@@ -61,7 +62,9 @@ export default function App() {
       <Route path="clients" element={<AccessGuard roles={['admin','gestionnaire']}><Clients /></AccessGuard>} />
       <Route path="clients/:id" element={<AccessGuard roles={['admin','gestionnaire']}><Clients /></AccessGuard>} />
       <Route path="reservations" element={<AccessGuard roles={['admin','gestionnaire']}><Bookings /></AccessGuard>} />
-      {modules.filter(module => module.path && !['materiel','finances','equipe','clients','reservations'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
+      <Route path="albums" element={<Deliveries />} />
+      <Route path="evenements" element={<Deliveries events />} />
+      {modules.filter(module => module.path && !['materiel','finances','equipe','clients','reservations','albums','evenements'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
     </Route>
   </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }

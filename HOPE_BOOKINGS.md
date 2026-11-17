@@ -38,9 +38,9 @@ Le trigger Auth existant de l’autre application attribue automatiquement un r�
 
 Une demande arrive dans `hope_booking_requests`, visible dans Réservations → Demandes et sur le tableau de bord. Elle ne crée pas silencieusement un compte Auth ou une réservation confirmée. L’équipe la convertit en booking `demande` après rattachement à un compte client (créé si nécessaire), précise le devis et les ressources, puis confirme. Les appels publics sont limités côté serveur.
 
-## Prochaines étapes
+## Livraison et prochaines étapes
 
-L’onglet Albums et les historiques de téléchargements seront raccordés au module 5. Événements/reconnaissance faciale (6), tableau de bord complet, centre QR avec scans, paramètres et PWA (7) restent en attente. Les QR des cartes clients sont déjà disponibles, mais ce n’est pas encore le centre QR complet.
+L’onglet Albums, les liens de livraison des prestations et les historiques sont raccordés au module Livraison. Les galeries d’événements et l’accès invités par code sont opérationnels ; voir `HOPE_DELIVERY.md`. La reconnaissance faciale n’est pas commencée (service et règles de consentement/conservation à définir). Le tableau de bord complet, centre QR avec scans, paramètres et PWA (7) restent en attente. Les QR des cartes clients sont déjà disponibles, mais ce n’est pas encore le centre QR complet.
 
 ## Vérifications
 

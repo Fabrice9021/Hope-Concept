@@ -39,7 +39,9 @@ Module Capital humain opérationnel sur `/admin/equipe` : fiches et portraits pr
 
 Module Clients et Réservations opérationnel : `/admin/clients`, `/admin/reservations`, connexion client PIN sur `/client/login`, prestations/reçus et profil personnel, cartes QR/WhatsApp, catalogue et demandes sur `/studio#reservation`, conflits de ressources et acomptes atomiques. Voir `HOPE_BOOKINGS.md` pour la sécurité et l’isolation des comptes Auth du projet partagé.
 
-Les albums, événements et données biométriques ne sont pas encore accessibles. Les modules 5 à 7 (livraison, reconnaissance faciale, tableau de bord complet, paramètres et PWA) restent à développer dans l’ordre. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
+Livraison opérationnelle sur `/admin/albums`, raccordée aux clients et réservations, et `/client/albums`. Événements sur `/admin/evenements` : galeries réservées aux clients invités, accès par code privé facultatif sur `/e/:code`, participation de l’équipe raccordée. Médias originaux dans le bucket privé `hope-deliveries`, publication et passage de réservation à « Livré » atomiques, expiration et historique. Voir `HOPE_DELIVERY.md` pour les permissions et limites.
+
+La recherche biométrique n’est pas commencée : service et règles de consentement/conservation à définir ; aucun selfie collecté. Le tableau de bord complet, centre QR, paramètres et PWA (étape 7) restent à développer. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
 
 ## Vérification manuelle
 
