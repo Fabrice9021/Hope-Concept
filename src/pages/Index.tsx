@@ -1,21 +1,11 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Camera, LockKeyhole, ScanFace, ShieldCheck, UserRound, ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Navigate } from 'react-router-dom';
+import { LoaderCircle } from 'lucide-react';
 import { useSession } from '@/components/SessionContext';
 
 export default function Index() {
-  const { session, profile } = useSession();
-  const staff = session && profile?.actif && profile.role !== 'client';
-  return <section className="studio-container py-10 sm:py-16">
-    <div className="reveal mb-10 grid items-center gap-8 lg:grid-cols-[1fr_.55fr]">
-      <div><p className="eyebrow mb-4 text-primary">HOPE CONCEPT / Application du studio</p><h1 className="text-4xl font-semibold leading-tight tracking-[-.05em] sm:text-5xl">Votre studio.<br /><span className="text-primary">Votre espace de travail.</span></h1><p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">Connectez-vous à votre espace pour gérer le studio ou retrouver vos photos. Choisissez votre accès ci-dessous.</p></div>
-      <div className="relative hidden h-44 overflow-hidden rounded-2xl border lg:block"><img src="/assets/camera-editorial.png" alt="Univers photographique, visuel éditorial" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-[#142333]/90 px-3 py-1 text-[9px] text-white">Studio photo & vidéo · Lubumbashi</span></div>
-    </div>
-    <div className="grid gap-5 md:grid-cols-3">
-      <article className="flex flex-col rounded-2xl border border-primary/50 bg-card p-7 shadow-sm"><span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary"><LockKeyhole size={26} strokeWidth={1.5} /></span><span className="mb-3 w-fit rounded-full bg-primary/10 px-3 py-1 text-[10px] font-medium text-primary">Connexion disponible</span><h2 className="text-2xl font-semibold tracking-tight">Personnel</h2><p className="mb-7 mt-4 flex-1 text-sm leading-6 text-muted-foreground">Administrateurs, gestionnaires et photographes. Accédez à l’inventaire et aux modules de gestion avec votre compte équipe.</p><p className="mb-4 text-xs text-muted-foreground">Adresse email + mot de passe</p><Button asChild className="studio-button w-full"><Link to={staff ? '/admin' : '/admin/login'}>{staff ? 'Ouvrir mon espace équipe' : 'Connexion du personnel'}<ArrowRight size={16} /></Link></Button><Link to="/mot-de-passe-oublie" className="mt-4 text-center text-xs text-primary">Mot de passe oublié ?</Link></article>
-      <article className="flex flex-col rounded-2xl border bg-card p-7"><span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-primary"><UserRound size={26} strokeWidth={1.5} /></span><span className="mb-3 w-fit rounded-full border px-3 py-1 text-[10px] text-muted-foreground">Connexion PIN disponible</span><h2 className="text-2xl font-semibold tracking-tight">Clients</h2><p className="mb-7 mt-4 flex-1 text-sm leading-6 text-muted-foreground">Consultez vos prestations et reçus, gérez votre profil et vos consentements. Les albums seront raccordés à l’étape 5.</p><p className="mb-4 text-xs text-muted-foreground">Téléphone ou code client + PIN à 6 chiffres</p><Button asChild variant="outline" className="studio-button w-full bg-transparent"><Link to="/client/login">Accéder à l’espace client <ArrowRight size={16} /></Link></Button></article>
-      <article className="flex flex-col rounded-2xl border bg-card p-7"><span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-primary"><ScanFace size={26} strokeWidth={1.5} /></span><span className="mb-3 w-fit rounded-full border px-3 py-1 text-[10px] text-muted-foreground">Galeries prévues à l’étape 6</span><h2 className="text-2xl font-semibold tracking-tight">Événements</h2><p className="mb-7 mt-4 flex-1 text-sm leading-6 text-muted-foreground">Invités à un mariage ou à une conférence : accédez à la page de votre événement. La recherche par selfie viendra à l’étape 6.</p><p className="mb-4 text-xs text-muted-foreground">Code d’événement ou QR code</p><Button asChild variant="outline" className="studio-button w-full bg-transparent"><Link to="/evenement">Saisir mon code événement <ArrowRight size={16} /></Link></Button></article>
-    </div>
-    <div className="mt-8 flex flex-col justify-between gap-5 rounded-2xl border bg-muted/30 p-6 sm:flex-row sm:items-center"><p className="flex items-center gap-3 text-xs leading-6 text-muted-foreground"><ShieldCheck size={20} className="shrink-0 text-primary" />Les accès sont séparés et protégés selon votre rôle.</p><Button asChild variant="ghost" className="studio-button"><Link to="/studio"><Camera size={16} /> Découvrir le studio <ArrowUpRight size={15} /></Link></Button><Button asChild variant="outline" className="studio-button bg-transparent"><Link to="/studio#reservation">Demander une réservation <ArrowRight size={15} /></Link></Button></div>
-  </section>;
+  const { session, profile, loading, recovery } = useSession();
+  if (loading) return <div role="status" className="flex min-h-[70vh] items-center justify-center gap-3 text-sm text-muted-foreground"><LoaderCircle className="animate-spin text-primary" size={20} /> Vérification de votre connexion…</div>;
+  if (session && recovery) return <Navigate to="/reset-password" replace />;
+  if (session && profile?.actif && profile.role === 'client') return <Navigate to="/client" replace />;
+  return <Navigate to="/admin/login" replace />;
 }

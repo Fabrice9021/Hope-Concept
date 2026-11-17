@@ -20,7 +20,7 @@ Available packages and libraries:
 
 # HOPE CONCEPT conventions
 
-- French UI. `/` is the application access portal; `/studio` is the separate marketing site. Team access is `/admin/login`; client and event access must clearly indicate availability until implemented.
+- French UI. Application access requires login: `/` redirects visitors to `/admin/login` (email/password), authorized team sessions reach `/admin`, and active client sessions reach `/client`. Never restore an unauthenticated access-card portal at `/`. `/studio` remains the separate public marketing site; client PIN login stays at `/client/login`. Event access must clearly indicate availability until implemented.
 - Supabase is shared with an unrelated app. Never overwrite its tables or functions (especially existing `clients` and `current_user_role`). Studio authorization uses `profiles` and `hope_current_role`; inspect collisions before adding modules.
 - Equipment photos/invoices and finance receipts are private storage paths, rendered through signed URLs. Equipment: admin/gestionnaire write, photographe reads. Finance: admin writes, gestionnaire reads, no client/photographe access.
 - Financial conversions use `exchange_rates`; transaction USD amounts/rates are server-calculated snapshots. Display native USD/CDF cash balances separately. Savings deposits/withdrawals require funds in the same real currency.
