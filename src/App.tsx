@@ -13,11 +13,16 @@ import Studio from '@/pages/Studio';
 import EquipmentList from '@/pages/EquipmentList';
 import EquipmentDetail from '@/pages/EquipmentDetail';
 import Finances from '@/pages/Finances';
+import Team from '@/pages/Team';
+import TeamMember from '@/pages/TeamMember';
 import Login from '@/pages/Login';
 import AuthCallback from '@/pages/AuthCallback';
 import { ForgotPassword, ResetPassword } from '@/pages/PasswordPages';
 import AdminHome, { ModuleIntro } from '@/pages/AdminHome';
 import ClientSpace from '@/pages/ClientSpace';
+import ClientLogin from '@/pages/ClientLogin';
+import Clients from '@/pages/Clients';
+import Bookings from '@/pages/Bookings';
 import EventSpace, { EventLayout, EventEntry } from '@/pages/EventSpace';
 import Privacy from '@/pages/Privacy';
 import NotFound from '@/pages/NotFound';
@@ -33,7 +38,7 @@ export default function App() {
       <Route path="/auth/callback" element={<AuthCallback />} />
       <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
-      <Route path="/client/login" element={<ClientSpace section="login" />} />
+      <Route path="/client/login" element={<ClientLogin />} />
       <Route path="/client" element={<ClientLayout />}>
         <Route index element={<ClientSpace />} />
         <Route path="albums" element={<ClientSpace section="albums" />} />
@@ -51,7 +56,12 @@ export default function App() {
       <Route path="materiel" element={<EquipmentList />} />
       <Route path="materiel/:id" element={<EquipmentDetail />} />
       <Route path="finances" element={<AccessGuard roles={['admin','gestionnaire']}><Finances /></AccessGuard>} />
-      {modules.filter(module => module.path && !['materiel','finances'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
+      <Route path="equipe" element={<AccessGuard roles={['admin']}><Team /></AccessGuard>} />
+      <Route path="equipe/:id" element={<AccessGuard roles={['admin']}><TeamMember /></AccessGuard>} />
+      <Route path="clients" element={<AccessGuard roles={['admin','gestionnaire']}><Clients /></AccessGuard>} />
+      <Route path="clients/:id" element={<AccessGuard roles={['admin','gestionnaire']}><Clients /></AccessGuard>} />
+      <Route path="reservations" element={<AccessGuard roles={['admin','gestionnaire']}><Bookings /></AccessGuard>} />
+      {modules.filter(module => module.path && !['materiel','finances','equipe','clients','reservations'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
     </Route>
   </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }

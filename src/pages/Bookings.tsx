@@ -1,0 +1,19 @@
+import { useState } from 'react';
+import { Plus, CalendarDays, Bell } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useBusinessData, bookingLabels, localDate, selectClass, type Booking } from '@/lib/bookings';
+import BookingForm from '@/components/bookings/BookingForm';
+import BookingTable from '@/components/bookings/BookingTable';
+import BookingCalendar from '@/components/bookings/BookingCalendar';
+import ServicesPanel from '@/components/bookings/ServicesPanel';
+import RequestsPanel from '@/components/bookings/RequestsPanel';
+export default function Bookings() {
+  const query = useBusinessData(); const [edit, setEdit] = useState<Booking | 'new' | null>(null), [date, setDate] = useState<string | undefined>(), [status, setStatus] = useState('tous'), [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  if (query.isPending) return <p role="status" className="rounded-2xl border p-8">Chargement des réservations…</p>;
+  if (query.isError || !query.data) return <div><p role="alert" className="mb-4 text-destructive">Impossible de charger les réservations.</p><Button className="studio-button" onClick={() => void query.refetch()}>Réessayer</Button></div>;
+  const data = query.data, pending = data.requests.filter(r => r.statut === 'nouvelle').length;
+  const rows = data.bookings.filter(b => (status === 'tous' || b.statut === status) && localDate(b.date_heure).startsWith(month));
+  return <div className="reveal space-y-6"><header className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow mb-3 text-primary">HOPE CONCEPT / Planning du studio</p><h1 className="text-3xl font-semibold">Réservations & prestations</h1><p className="mt-3 text-sm text-muted-foreground">Du premier contact au règlement, sans double réservation des ressources.</p></div><Button className="studio-button" onClick={() => { setDate(undefined); setEdit('new'); }}><Plus size={16} />Nouvelle réservation</Button></header><Tabs defaultValue="planning" className="space-y-6"><TabsList className="h-auto max-w-full justify-start gap-2 overflow-x-auto rounded-2xl bg-muted/50 p-2"><TabsTrigger className="rounded-xl p-3" value="planning"><CalendarDays size={15} className="mr-2" />Calendrier</TabsTrigger><TabsTrigger className="rounded-xl p-3" value="journal">Prestations</TabsTrigger><TabsTrigger className="rounded-xl p-3" value="demandes"><Bell size={15} className="mr-2" />Demandes {pending > 0 && <span className="ml-2 rounded-full bg-primary px-2 text-primary-foreground">{pending}</span>}</TabsTrigger><TabsTrigger className="rounded-xl p-3" value="services">Services</TabsTrigger></TabsList><TabsContent value="planning"><BookingCalendar data={data} onEdit={setEdit} onCreate={d => { setDate(d); setEdit('new'); }} /></TabsContent><TabsContent value="journal" className="space-y-4"><div className="flex flex-wrap gap-3"><Input aria-label="Mois des prestations" type="month" className="h-11 w-44 rounded-xl" value={month} onChange={e => { if (e.target.value) setMonth(e.target.value); }} /><select aria-label="Statut des réservations" className={selectClass + ' max-w-52'} value={status} onChange={e => setStatus(e.target.value)}><option value="tous">Tous les statuts</option>{Object.entries(bookingLabels).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select></div><BookingTable rows={rows} data={data} onEdit={setEdit} /></TabsContent><TabsContent value="demandes"><RequestsPanel data={data} /></TabsContent><TabsContent value="services"><ServicesPanel services={data.services} /></TabsContent></Tabs>{edit && <BookingForm booking={edit === 'new' ? undefined : edit} data={data} date={date} onClose={() => setEdit(null)} />}</div>;
+}

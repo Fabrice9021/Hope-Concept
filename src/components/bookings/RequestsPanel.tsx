@@ -1,0 +1,16 @@
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { bookingDate, businessError, invokeStudio, useRefreshBusiness, type BusinessData, type BookingRequest, type StudioClient } from '@/lib/bookings';
+import ClientForm from './ClientForm';
+import ClientCredentials from './ClientCredentials';
+export default function RequestsPanel({ data }: { data: BusinessData }) {
+  const [create, setCreate] = useState<BookingRequest | null>(null), [credentials, setCredentials] = useState<{ client: StudioClient; pin: string } | null>(null), [busy, setBusy] = useState(false);
+  const refresh = useRefreshBusiness();
+  async function convert(r: BookingRequest, clientId: string) { const result = await supabase.rpc('hope_convert_request', { p_request: r.id, p_client: clientId }); if (result.error) throw result.error; await refresh(); toast.success('Demande convertie en réservation à vérifier et confirmer.'); }
+  async function action(r: BookingRequest, reject = false) { setBusy(true); try { if (reject) { if (!window.confirm('Refuser cette demande de réservation ?')) return; await invokeStudio('studio-clients', { action: 'refuse-request', request_id: r.id }); await refresh(); } else { const existing = data.clients.find(c => c.telephone === r.telephone); if (existing) await convert(r, existing.id); else setCreate(r); } } catch (e) { toast.error(businessError(e)); } finally { setBusy(false); } }
+  async function created(client: StudioClient, pin: string) { const request = create; setCreate(null); setCredentials({ client, pin }); if (request) { try { await convert(request, client.id); } catch (e) { toast.error(businessError(e)); } } }
+  const rows = data.requests.filter(r => r.statut === 'nouvelle');
+  return <section className="space-y-4"><h2 className="text-lg font-semibold">Demandes reçues du site · {rows.length}</h2><p className="text-xs leading-6 text-muted-foreground">Vérifiez la demande puis rattachez-la à un compte client. Le montant du devis et les ressources se précisent dans la réservation.</p>{rows.map(r => <article key={r.id} className="rounded-2xl border border-primary/20 bg-card p-5"><h3 className="font-semibold">{r.nom_complet} · {data.services.find(s => s.id === r.service_id)?.nom}</h3><p className="mt-3 text-sm">{bookingDate(r.date_heure)} · {r.lieu}</p><p className="mt-2 text-xs text-muted-foreground">{r.telephone} · {r.email}</p><p className="my-3 whitespace-pre-wrap text-xs text-muted-foreground">{r.notes}</p><div className="flex flex-wrap gap-3"><Button className="rounded-xl" disabled={busy} onClick={() => void action(r)}>{data.clients.some(c => c.telephone === r.telephone) ? 'Convertir en réservation' : 'Créer le compte et convertir'}</Button><Button className="rounded-xl bg-transparent" variant="outline" disabled={busy} onClick={() => void action(r, true)}>Refuser</Button></div></article>)}{!rows.length && <p className="rounded-2xl border p-8 text-center text-sm text-muted-foreground">Aucune nouvelle demande.</p>}{create && <ClientForm initial={create} onClose={() => setCreate(null)} onCreated={(c, pin) => void created(c, pin)} />}{credentials && <ClientCredentials {...credentials} onClose={() => setCredentials(null)} />}</section>;
+}

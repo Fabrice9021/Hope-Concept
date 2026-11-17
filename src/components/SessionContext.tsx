@@ -36,7 +36,7 @@ export function SessionContextProvider({ children }: { children: ReactNode }) {
     queryKey: ['hope-profile', session?.user.id],
     enabled: ready && !!session,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('hope_ensure_profile');
+      const { data, error } = await supabase.rpc('hope_ensure_profile').single();
       if (error) throw error;
       return data as Profile;
     },

@@ -9,7 +9,7 @@ export type TeamContact = { id: string; nom_complet: string; role: string };
 export type Equipment = {
   id: string; nom: string; categorie_id: string; marque: string | null; modele: string | null; numero_serie: string | null; specifications: string | null;
   prix_acquisition: number; devise: Currency; date_acquisition: string | null; fournisseur_id: string | null; provenance: 'neuf' | 'seconde_main';
-  etat: EquipmentState; duree_amortissement_annees: number; localisation: string | null; affecte_a: string | null; photos: string[]; facture_url: string | null;
+  etat: EquipmentState; duree_amortissement_annees: number; localisation: string | null; affecte_a: string | null; affecte_membre_id: string | null; photos: string[]; facture_url: string | null;
   observation: string | null; created_at: string; updated_at: string; categorie: Category; fournisseur: Supplier | null;
 };
 export type EquipmentEvent = { id: string; equipment_id: string; date: string; type: string; description: string; cout: number; devise: Currency; auteur: string | null; finance_pending: boolean; transaction_id: string | null };
@@ -31,7 +31,7 @@ export function useEquipmentData() {
       supabase.from('equipment').select('*,categorie:equipment_categories(*),fournisseur:suppliers(*)').order('nom'),
       supabase.from('equipment_categories').select('*').order('nom'),
       supabase.from('suppliers').select('*').order('nom'),
-      supabase.rpc('hope_team_directory'),
+      supabase.rpc('hope_equipment_directory'),
     ]);
     for (const result of [equipment, categories, suppliers, team]) if (result.error) throw result.error;
     return { equipment: equipment.data as Equipment[], categories: categories.data as Category[], suppliers: suppliers.data as Supplier[], team: team.data as TeamContact[] };

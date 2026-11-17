@@ -1,0 +1,23 @@
+import { useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { supabase } from '@/integrations/supabase/client';
+import { invokeStudio, businessError, useRefreshBusiness, type StudioClient } from '@/lib/bookings';
+export default function ClientForm({ client, initial, onClose, onCreated }: { client?: StudioClient; initial?: Pick<StudioClient, "nom_complet" | "telephone" | "email">; onClose: () => void; onCreated: (client: StudioClient, pin: string) => void }) {
+  const [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const refresh = useRefreshBusiness();
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError('');
+    const f = new FormData(event.currentTarget), text = (name: string) => String(f.get(name) || '').trim();
+    try {
+      const base = { nom_complet: text('nom_complet'), telephone: text('telephone').replace(/[\s()-]/g, ''), email: text('email') || null };
+      if (client) { const result = await supabase.from('hope_clients').update({ ...base, adresse: text('adresse') || null, date_naissance: text('date_naissance') || null, notes: text('notes') || null, actif: f.get('actif') === 'on', consentement_biometrie: f.get('consentement_biometrie') === 'on', consentement_marketing: f.get('consentement_marketing') === 'on' }).eq('id', client.id).select('id').single(); if (result.error) throw result.error; await refresh(); toast.success('Fiche client enregistrée.'); onClose(); }
+      else { const result = await invokeStudio<{ client: StudioClient; pin: string }>('studio-clients', { action: 'create', ...base }); await refresh(); onCreated(result.client, result.pin); }
+    } catch (e) { setError(businessError(e)); } finally { setBusy(false); }
+  }
+  return <Dialog open onOpenChange={open => { if (!open && !busy) onClose(); }}><DialogContent className="max-h-[90dvh] max-w-lg overflow-y-auto rounded-3xl p-6"><DialogHeader><DialogTitle>{client ? 'Modifier le client' : 'Créer un compte client'}</DialogTitle><DialogDescription>{client ? client.code_client : 'Un identifiant et un PIN sécurisé seront générés.'}</DialogDescription></DialogHeader><form onSubmit={save} className="space-y-5"><fieldset disabled={busy} className="space-y-4">{[['nom_complet', 'Nom complet', 'text', client?.nom_complet || initial?.nom_complet || ''], ['telephone', 'Téléphone +243', 'tel', client?.telephone || initial?.telephone || ''], ['email', 'Email (facultatif)', 'email', client?.email || initial?.email || '']].map(([name, label, type, value]) => <div key={name} className="space-y-2"><Label htmlFor={'c-' + name}>{label}</Label><Input id={'c-' + name} name={name} type={type} required={name !== 'email'} maxLength={200} pattern={name === 'telephone' ? '\\+243[0-9]{9}' : undefined} placeholder={name === 'telephone' ? '+243992323239' : undefined} defaultValue={value} className="h-11 rounded-xl" /></div>)}{client && <><div className="space-y-2"><Label htmlFor="c-birth">Date de naissance</Label><Input id="c-birth" name="date_naissance" type="date" max={new Date().toISOString().slice(0, 10)} defaultValue={client.date_naissance || ''} className="h-11 rounded-xl" /></div><div className="space-y-2"><Label htmlFor="c-address">Adresse</Label><Input id="c-address" name="adresse" defaultValue={client.adresse || ''} className="h-11 rounded-xl" /></div><div className="space-y-2"><Label htmlFor="c-notes">Notes internes (invisibles au client)</Label><Textarea id="c-notes" name="notes" defaultValue={client.notes || ''} className="rounded-xl" /></div>{[['actif', 'Compte actif', client.actif], ['consentement_biometrie', 'Consentement biométrique obtenu', client.consentement_biometrie], ['consentement_marketing', 'Consentement marketing obtenu', client.consentement_marketing]].map(([name, label, checked]) => <label key={String(name)} className="flex gap-3 text-sm"><input name={String(name)} type="checkbox" defaultChecked={Boolean(checked)} className="h-4 w-4 accent-primary" />{String(label)}</label>)}</>}</fieldset>{error && <p role="alert" className="text-sm text-destructive">{error}</p>}<Button className="studio-button w-full" type="submit" disabled={busy}>{busy ? 'Enregistrement…' : client ? 'Enregistrer' : 'Créer le compte et générer le PIN'}</Button></form></DialogContent></Dialog>;
+}
