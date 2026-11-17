@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, LoaderCircle, ShieldCheck } from 'lucide-react';
 import { useSession } from '@/components/SessionContext';
 import { AccessGuard } from '@/components/AccessGuard';
@@ -6,9 +6,12 @@ import TeamLoginForm from '@/components/TeamLoginForm';
 
 export default function Login() {
   const { session, loading, recovery } = useSession();
+  const location = useLocation();
+  const requested = location.state?.returnTo;
+  const destination = typeof requested === 'string' && /^\/admin\/materiel\/[a-f0-9-]{36}$/i.test(requested) ? requested : '/admin';
   if (loading) return <div role="status" className="flex min-h-[70vh] items-center justify-center gap-3 text-sm text-muted-foreground"><LoaderCircle className="animate-spin text-primary" size={20} /> Vérification de votre connexion…</div>;
   if (recovery && session) return <Navigate to="/reset-password" replace />;
-  if (session) return <AccessGuard roles={['admin', 'gestionnaire', 'photographe']}><Navigate to="/admin" replace /></AccessGuard>;
+  if (session) return <AccessGuard roles={['admin', 'gestionnaire', 'photographe']}><Navigate to={destination} replace /></AccessGuard>;
   return <section className="studio-container py-10 sm:py-16">
     <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-card md:grid-cols-2">
       <div className="relative hidden min-h-[550px] md:block">

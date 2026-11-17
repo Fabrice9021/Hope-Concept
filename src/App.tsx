@@ -18,20 +18,23 @@ import TeamMember from '@/pages/TeamMember';
 import Login from '@/pages/Login';
 import AuthCallback from '@/pages/AuthCallback';
 import { ForgotPassword, ResetPassword } from '@/pages/PasswordPages';
-import AdminHome, { ModuleIntro } from '@/pages/AdminHome';
+import AdminHome from '@/pages/AdminHome';
 import ClientSpace from '@/pages/ClientSpace';
 import ClientLogin from '@/pages/ClientLogin';
 import Clients from '@/pages/Clients';
 import Bookings from '@/pages/Bookings';
 import Deliveries from '@/pages/Deliveries';
+import QrCodes from '@/pages/QrCodes';
+import QrRedirect from '@/pages/QrRedirect';
+import Settings from '@/pages/Settings';
 import EventSpace, { EventLayout, EventEntry } from '@/pages/EventSpace';
 import Privacy from '@/pages/Privacy';
 import NotFound from '@/pages/NotFound';
-import { modules, teamRoles } from '@/lib/modules';
+import { teamRoles } from '@/lib/modules';
 
 const queryClient = new QueryClient();
 export default function App() {
-  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><Routes>
+  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><Routes>
     <Route element={<PublicLayout />}>
       <Route path="/" element={<Index />} />
       <Route path="/studio" element={<Studio />} />
@@ -40,6 +43,7 @@ export default function App() {
       <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/client/login" element={<ClientLogin />} />
+      <Route path="/q/:token" element={<QrRedirect />} />
       <Route path="/client" element={<ClientLayout />}>
         <Route index element={<ClientSpace />} />
         <Route path="albums" element={<ClientSpace section="albums" />} />
@@ -64,7 +68,8 @@ export default function App() {
       <Route path="reservations" element={<AccessGuard roles={['admin','gestionnaire']}><Bookings /></AccessGuard>} />
       <Route path="albums" element={<Deliveries />} />
       <Route path="evenements" element={<Deliveries events />} />
-      {modules.filter(module => module.path && !['materiel','finances','equipe','clients','reservations','albums','evenements'].includes(module.path)).map(module => <Route key={module.path} path={module.path} element={<AccessGuard roles={module.roles}><ModuleIntro path={module.path} /></AccessGuard>} />)}
+      <Route path="qr" element={<AccessGuard roles={['admin']}><QrCodes /></AccessGuard>} />
+      <Route path="parametres" element={<AccessGuard roles={['admin']}><Settings /></AccessGuard>} />
     </Route>
   </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }

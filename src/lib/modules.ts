@@ -11,7 +11,7 @@ export const modules = [
   { path: 'reservations', title: 'Réservations', icon: CalendarDays, roles: ['admin', 'gestionnaire'] as Role[], step: 4, description: 'Catalogue, calendrier, demandes de réservation et paiements.' },
   { path: 'albums', title: 'Albums & livraisons', icon: Images, roles: teamRoles, step: 5, description: 'Albums privés, dépôt des médias, livraison et dates d’expiration.' },
   { path: 'evenements', title: 'Événements', icon: CalendarHeart, roles: teamRoles, step: 6, description: 'Galeries d’événements, consentement et recherche des photos par selfie.' },
-  { path: 'qr', title: 'Centre QR codes', icon: QrCode, roles: ['admin'] as Role[], step: 7, description: 'QR codes imprimables du studio, des événements et des cartes clients.' },
-  { path: 'parametres', title: 'Paramètres', icon: Settings2, roles: ['admin'] as Role[], step: 7, description: 'Identité du studio, taux de change, rôles, conservation et journal d’activité.' },
+  { path: 'qr', title: 'Centre QR codes', icon: QrCode, roles: ['admin'] as Role[], step: 7, description: 'QR du studio, clients, matériel et événements ; suivi, révocation, exports et impressions.' },
+  { path: 'parametres', title: 'Paramètres', icon: Settings2, roles: ['admin'] as Role[], step: 7, description: 'Identité et logo, accès équipe, taux USD/CDF, conservation, journal et export sécurisé.' },
 ];
 export const roleLabels: Record<Role, string> = { admin: 'Administrateur', gestionnaire: 'Gestionnaire', photographe: 'Photographe', client: 'Client' };

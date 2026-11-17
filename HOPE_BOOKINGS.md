@@ -40,7 +40,7 @@ Une demande arrive dans `hope_booking_requests`, visible dans Réservations → 
 
 ## Livraison et prochaines étapes
 
-L’onglet Albums, les liens de livraison des prestations et les historiques sont raccordés au module Livraison. Les galeries d’événements et l’accès invités par code sont opérationnels ; voir `HOPE_DELIVERY.md`. La reconnaissance faciale n’est pas commencée (service et règles de consentement/conservation à définir). Le tableau de bord complet, centre QR avec scans, paramètres et PWA (7) restent en attente. Les QR des cartes clients sont déjà disponibles, mais ce n’est pas encore le centre QR complet.
+L’onglet Albums, les liens de livraison des prestations et les historiques sont raccordés au module Livraison. Les galeries d’événements et l’accès invités par code sont opérationnels ; voir `HOPE_DELIVERY.md`. La reconnaissance faciale n’est pas commencée (service et règles de consentement/conservation à définir). Centre QR et Paramètres (7) sont opérationnels ; les nouvelles cartes clients utilisent des QR suivis, sans PIN dans le QR. Voir `HOPE_ADMIN.md`. La PWA et les compléments de tableau de bord hors de ces deux modules restent séparés.
 
 ## Vérifications
 

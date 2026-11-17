@@ -42,6 +42,7 @@ export function SessionContextProvider({ children }: { children: ReactNode }) {
     },
     retry: 1,
     staleTime: 0,
+    refetchInterval: 30000,
   });
   async function signOut() {
     const { error } = await supabase.auth.signOut();

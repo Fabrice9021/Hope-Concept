@@ -1,4 +1,4 @@
-# HOPE CONCEPT — Mise en place et modules 0 à 4
+# HOPE CONCEPT — Mise en place et modules opérationnels
 
 ## Première connexion de l’équipe
 
@@ -7,7 +7,7 @@ L’application n’a pas envoyé d’invitation automatiquement et ne comporte 
 1. Dans Supabase → Authentication → Users, créez ou invitez le compte `gracendala2@gmail.com`. Si ce compte existe déjà dans ce projet, utilisez-le sans le recréer.
 2. Pour une invitation, utilisez comme URL de retour l’URL absolue de cette application suivie de `/reset-password`, si l’interface permet de la préciser. La page permet de choisir le mot de passe. Un retour contenant `type=invite` est également dirigé vers cette page.
 3. Après confirmation de l’adresse et connexion, le profil de cette adresse fondatrice reçoit le rôle `admin`. Ce contrôle s’appuie sur l’adresse confirmée de Supabase Auth, jamais sur des métadonnées fournies par le navigateur.
-4. Pour les autres membres, créez ou invitez leur compte Auth. Après leur première connexion, un profil `client` est créé sans accès à l’administration. Dans Table Editor → profiles, attribuez ensuite le rôle `gestionnaire` ou `photographe` (ou `admin` pour un autre administrateur). La gestion des invitations et rôles depuis l’application est prévue à l’étape 7.
+4. Pour les autres membres, utilisez Paramètres → Équipe & accès : création avec email de choix du mot de passe, ou rattachement explicite d’un compte Auth existant. Les rôles et activations se gèrent dans l’application. Les comptes clients PIN restent distincts ; le dernier administrateur et votre propre accès sont protégés. Voir `HOPE_ADMIN.md`.
 
 ## URLs d’authentification
 
@@ -41,7 +41,9 @@ Module Clients et Réservations opérationnel : `/admin/clients`, `/admin/reserv
 
 Livraison opérationnelle sur `/admin/albums`, raccordée aux clients et réservations, et `/client/albums`. Événements sur `/admin/evenements` : galeries réservées aux clients invités, accès par code privé facultatif sur `/e/:code`, participation de l’équipe raccordée. Médias originaux dans le bucket privé `hope-deliveries`, publication et passage de réservation à « Livré » atomiques, expiration et historique. Voir `HOPE_DELIVERY.md` pour les permissions et limites.
 
-La recherche biométrique n’est pas commencée : service et règles de consentement/conservation à définir ; aucun selfie collecté. Le tableau de bord complet, centre QR, paramètres et PWA (étape 7) restent à développer. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
+Centre QR (`/admin/qr`) et Paramètres (`/admin/parametres`) opérationnels, admin uniquement : QR suivis, révocation, SVG/PNG, planches/affiches PDF, identité/logo, accès équipe et emails, taux/épargne, conservation et purge manuelle après grâce, journal immuable et exports. Voir `HOPE_ADMIN.md` pour les parcours, prérequis email/URLs Auth et origine de production des QR.
+
+La recherche biométrique n’est pas commencée : service et règles de consentement/conservation à définir ; aucun selfie collecté. La PWA et les compléments du tableau de bord hors de ces deux modules restent séparés. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
 
 ## Vérification manuelle
 

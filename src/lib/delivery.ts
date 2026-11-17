@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useSession } from '@/components/SessionContext';
 
-export type Album = { id: string; titre: string; booking_id: string | null; event_id: string | null; client_id: string | null; statut: 'brouillon' | 'publie' | 'archive'; expire_at: string; published_at: string | null; created_at: string };
+export type Album = { id: string; titre: string; booking_id: string | null; event_id: string | null; client_id: string | null; statut: 'brouillon' | 'publie' | 'archive'; expire_at: string; published_at: string | null; created_at: string; purge_pending: boolean };
 export type AlbumMedia = { id: string; album_id: string; nom: string; path: string; mime: string; taille: number; created_at: string };
 export type StudioEvent = { id: string; titre: string; date: string; lieu: string };
 export type DeliveryLog = { id: string; album_id: string; media_id: string | null; action: string; date: string };

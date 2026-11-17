@@ -22,6 +22,8 @@ La fonction `studio-event-gallery` est volontairement accessible sans JWT client
 
 Une URL signée déjà émise peut survivre à un retrait d’accès ou un changement de code au maximum une minute. Les médias et publications ne génèrent pas de paie ni de paiement automatique.
 
+Paramètres et centre QR sont maintenant raccordés : durée des nouveaux événements, purge manuelle après grâce avec verrou `purge_pending`, et QR d’événements suivis/révocables. Aucun fichier n’est supprimé automatiquement ; les fiches et historiques sont conservés lors d’une purge. Voir `HOPE_ADMIN.md`.
+
 ## Biométrie — non commencée
 
 Aucun selfie, modèle facial ou descripteur biométrique n’est collecté. Pas de bouton factice de recherche. L’activation nécessite de choisir un service de reconnaissance, préciser l’hébergement, les règles de consentement spécifique, conservation, révocation et suppression. Le consentement général des profils clients ne déclenche aucun traitement.
