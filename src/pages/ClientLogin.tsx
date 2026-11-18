@@ -15,7 +15,7 @@ export default function ClientLogin() {
   async function submit(e: FormEvent) { e.preventDefault(); setBusy(true); setError(''); try { const tokens = await invokeStudio<{ access_token: string; refresh_token: string }>('client-login', { identifier: identifier.trim(), pin }); const result = await supabase.auth.setSession(tokens); if (result.error) throw result.error; setPin(''); navigate('/client', { replace: true }); } catch (e) { setError(businessError(e)); } finally { setBusy(false); } }
   return (
     <section className="studio-container py-4 sm:py-6">
-      <div className="mx-auto grid max-h-[calc(100dvh-8rem)] max-w-4xl overflow-y-auto rounded-3xl border bg-card md:grid-cols-2">
+      <div className="mx-auto grid max-h-[calc(100dvh-8rem)] max-w-4xl overflow-y-auto rounded-3xl border bg-card [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-2">
         <div className="relative hidden md:block">
           <img src="/assets/camera-editorial.png" alt="Univers photographique du studio" className="absolute inset-0 h-full w-full object-cover" />
         </div>
