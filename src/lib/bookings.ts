@@ -6,7 +6,10 @@ import type { PaymentMode } from '@/lib/finance';
 export type StudioClient = { id: string; profile_id: string; code_client: string; nom_complet: string; telephone: string; email: string | null; date_naissance: string | null; adresse: string | null; notes?: string | null; actif: boolean; consentement_biometrie: boolean; consentement_marketing: boolean; last_login: string | null };
 export type Service = { id: string; nom: string; description: string; prix: number; devise: Currency; duree_minutes: number; nombre_photos: number; conservation_jours: number; actif: boolean };
 export type BookingStatus = 'demande' | 'confirme' | 'realise' | 'livre' | 'annule';
-export type Booking = { id: string; client_id: string; service_id: string; service_nom: string; date_heure: string; duree_minutes: number; lieu: string; statut: BookingStatus; montant_total: number; devise: Currency; acompte: number; membres: string[]; materiel: string[]; notes: string };
+export const coverageLabels = { photo: 'Photo', video: 'Vidéo', photo_video: 'Photo & vidéo' };
+export const locationLabels = { studio: 'En studio', exterieur: 'À l’extérieur' };
+export const prestationLabels = { seance: 'Séance', mariage: 'Mariage', dot: 'Dot', anniversaire: 'Anniversaire', podcast: 'Podcast', emission: 'Émission', autre: 'Autre événement' };
+export type Booking = { id: string; client_id: string; service_id: string; service_nom: string; date_heure: string; duree_minutes: number; lieu: string; statut: BookingStatus; montant_total: number; devise: Currency; acompte: number; membres: string[]; materiel: string[]; notes: string; lieu_type: keyof typeof locationLabels | null; couverture: keyof typeof coverageLabels | null; type_prestation: keyof typeof prestationLabels | null };
 export type BookingPayment = { id: string; booking_id: string; numero_recu: number; date: string; montant: number; devise: Currency; montant_usd: number; mode_paiement: PaymentMode; reference: string | null; transaction_id: string };
 export type BookingRequest = { id: string; nom_complet: string; telephone: string; email: string | null; service_id: string; date_heure: string; lieu: string; notes: string; statut: 'nouvelle' | 'convertie' | 'refusee'; booking_id: string | null };
 export type ClientLog = { id: string; client_id: string; type: string; date: string };
@@ -39,7 +42,12 @@ export function useClientProfile(enabled: boolean) { const { session } = useSess
 export function useRefreshBusiness() { const client = useQueryClient(); return async () => { await Promise.all([client.invalidateQueries({ queryKey: ['hope-business'] }), client.invalidateQueries({ queryKey: ['hope-client-profile'] }), client.invalidateQueries({ queryKey: ['hope-finance'] }), client.invalidateQueries({ queryKey: ['hope-team'] })]); }; }
 export function localDateInput(iso: string) { return new Date(new Date(iso).getTime() + 2 * 3600000).toISOString().slice(0, 16); }
 export function localDate(iso: string) { return localDateInput(iso).slice(0, 10); }
-export function bookingDate(iso: string) { return new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Lubumbashi', dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso)); }
+export function bookingDate(iso: string) { return new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Lubumbashi', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso)); }
+export function bookingTime(iso: string) { return localDateInput(iso).slice(11, 16); }
+export function bookingEnd(booking: Pick<Booking, 'date_heure' | 'duree_minutes'>) { return new Date(new Date(booking.date_heure).getTime() + booking.duree_minutes * 60000).toISOString(); }
+export function overlappingBookings(bookings: Booking[], start: string, end: string, excludeId?: string) {
+  return bookings.filter(b => b.id !== excludeId && !['demande', 'annule'].includes(b.statut) && new Date(b.date_heure).getTime() < new Date(end).getTime() && new Date(bookingEnd(b)).getTime() > new Date(start).getTime());
+}
 export function startDate(input: string) { return new Date(input + ':00+02:00').toISOString(); }
 export function businessError(error: unknown) {
   if (typeof error === 'object' && error && 'code' in error) {
