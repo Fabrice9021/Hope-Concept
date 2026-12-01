@@ -33,10 +33,13 @@ import NotFound from '@/pages/NotFound';
 import { teamRoles } from '@/lib/modules';
 import Account from '@/pages/Account';
 import AppearanceProvider from '@/components/preferences/AppearanceProvider';
+import PwaProvider from '@/components/pwa/PwaProvider';
+import PwaStatusNotice from '@/components/pwa/PwaStatusNotice';
+import { PwaInstallDialog } from '@/components/pwa/PwaInstallation';
 
 const queryClient = new QueryClient();
 export default function App() {
-  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><AppearanceProvider><Routes>
+  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><AppearanceProvider><PwaProvider><Routes>
     <Route element={<PublicLayout />}>
       <Route path="/" element={<Index />} />
       <Route path="/studio" element={<Studio />} />
@@ -75,5 +78,5 @@ export default function App() {
       <Route path="parametres" element={<AccessGuard roles={['admin']}><Settings /></AccessGuard>} />
       <Route path="profil" element={<Account />} />
     </Route>
-  </Routes><Toaster /></AppearanceProvider></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
+  </Routes><PwaStatusNotice /><PwaInstallDialog /><Toaster /></PwaProvider></AppearanceProvider></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }

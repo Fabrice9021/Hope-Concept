@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "HOPE CONCEPT — Studio photo & vidéo",
+  "short_name": "HOPE CONCEPT",
+  "description": "Votre espace sécurisé de gestion et de livraison photo et vidéo.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#142333",
+  "theme_color": "#142333",
+  "icons": [
+    { "src": "/icons/hope-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/hope-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/hope.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Mon espace", "url": "/", "description": "Ouvrir mon espace après vérification de la connexion." },
+    { "name": "Espace client", "url": "/client", "description": "Retrouver mes prestations et albums." },
+    { "name": "Le studio", "url": "/studio", "description": "Découvrir les services du studio." }
+  ]
+}

@@ -26,4 +26,5 @@ Available packages and libraries:
 - Financial conversions use `exchange_rates`; transaction USD amounts/rates are server-calculated snapshots. Display native USD/CDF cash balances separately. Savings deposits/withdrawals require funds in the same real currency.
 - Linked ledger entries are unique by `(source_type, source_id)` and protected. Payroll must reuse remuneration IDs; booking payments must use individual payment IDs (not booking IDs) to support installments. Preserve atomic side effects and avoid duplicate payments.
 - Preserve Vite `resolve.dedupe` for React/React DOM: Supabase Auth UI otherwise loads a second React copy.
+- PWA: `src/pwa` generates the production worker and PNG icons. Cache only the public icon allowlist and informational offline page; never cache routes, auth callbacks, APIs, sessions or private files. Updates require user approval; no offline write queue or push notifications.
 - See `HOPE_SETUP.md` for first-admin provisioning and cross-module integration requirements.
