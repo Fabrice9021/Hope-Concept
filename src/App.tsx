@@ -31,10 +31,12 @@ import EventSpace, { EventLayout, EventEntry } from '@/pages/EventSpace';
 import Privacy from '@/pages/Privacy';
 import NotFound from '@/pages/NotFound';
 import { teamRoles } from '@/lib/modules';
+import Account from '@/pages/Account';
+import AppearanceProvider from '@/components/preferences/AppearanceProvider';
 
 const queryClient = new QueryClient();
 export default function App() {
-  return <ThemeProvider attribute="class" defaultTheme="dark" enableSystem><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><Routes>
+  return <ThemeProvider attribute="class" defaultTheme="system" enableSystem><QueryClientProvider client={queryClient}><TooltipProvider><BrowserRouter><SessionContextProvider><AppearanceProvider><Routes>
     <Route element={<PublicLayout />}>
       <Route path="/" element={<Index />} />
       <Route path="/studio" element={<Studio />} />
@@ -48,6 +50,7 @@ export default function App() {
         <Route index element={<ClientSpace />} />
         <Route path="albums" element={<ClientSpace section="albums" />} />
         <Route path="profil" element={<ClientSpace section="profil" />} />
+        <Route path="preferences" element={<AccessGuard roles={['client']}><Account /></AccessGuard>} />
       </Route>
       <Route element={<EventLayout />}>
         <Route path="/evenement" element={<EventEntry />} />
@@ -70,6 +73,7 @@ export default function App() {
       <Route path="evenements" element={<Deliveries events />} />
       <Route path="qr" element={<AccessGuard roles={['admin']}><QrCodes /></AccessGuard>} />
       <Route path="parametres" element={<AccessGuard roles={['admin']}><Settings /></AccessGuard>} />
+      <Route path="profil" element={<Account />} />
     </Route>
-  </Routes><Toaster /></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
+  </Routes><Toaster /></AppearanceProvider></SessionContextProvider></BrowserRouter></TooltipProvider></QueryClientProvider></ThemeProvider>;
 }
