@@ -30,9 +30,12 @@ function GuestMediaCard({ media, code }: { media: GuestMedia; code: string }) {
 }
 export default function EventSpace() {
   const { code = '' } = useParams();
+  return <EventGallery key={code.toUpperCase()} code={code.toUpperCase()} />;
+}
+function EventGallery({ code }: { code: string }) {
   const valid = /^[A-F0-9]{32}$/i.test(code);
   const [page, setPage] = useState(0);
-  const query = useQuery({ queryKey: ['hope-guest-gallery', code, page], enabled: valid, queryFn: () => invokeStudio<GuestGallery>('studio-event-gallery', { action: 'list', code: code.toUpperCase(), page }), staleTime: 40000, refetchInterval: 45000, retry: false });
+  const query = useQuery({ queryKey: ['hope-guest-gallery', code, page], enabled: valid, queryFn: () => invokeStudio<GuestGallery>('studio-event-gallery', { action: 'list', code, page }), staleTime: 40000, refetchInterval: 45000, retry: false });
   if (!valid || query.isError) return <div className="rounded-3xl border bg-card p-8 text-center"><LockKeyhole size={38} className="mx-auto mb-5 text-primary" /><h1 className="text-2xl font-semibold">Galerie indisponible</h1><p role="alert" className="my-5 text-sm text-muted-foreground">{!valid ? 'Le code doit contenir 32 caractères. Demandez le lien privé au studio.' : businessError(query.error)}</p>{valid && <Button className="studio-button mr-3" onClick={() => void query.refetch()}>Réessayer</Button>}<Button asChild variant="outline" className="studio-button bg-transparent"><Link to="/evenement">Saisir un autre code</Link></Button></div>;
   if (query.isPending || !query.data) return <p role="status" className="rounded-3xl border bg-card p-10 text-center">Vérification de votre accès à la galerie…</p>;
   const data = query.data;

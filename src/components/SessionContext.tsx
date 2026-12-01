@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -15,21 +15,31 @@ export function SessionContextProvider({ children }: { children: ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
   const [recovery, setRecovery] = useState(() => /type=(recovery|invite)/.test(window.location.hash + window.location.search));
   const queryClient = useQueryClient();
+  const sessionUser = useRef<string | null>(null);
   useEffect(() => {
-    let active = true;
+    let active = true, receivedAuthEvent = false;
     const { data } = supabase.auth.onAuthStateChange((event, current) => {
       if (!active) return;
+      receivedAuthEvent = true;
+      const userId = current?.user.id ?? null;
+      if (sessionUser.current !== userId || event === 'SIGNED_OUT') {
+        queryClient.clear();
+        if (sessionUser.current !== null || event === 'SIGNED_OUT') setRecovery(false);
+        sessionUser.current = userId;
+      }
+      setAuthError(null);
       setSession(current);
       setReady(true);
       if (event === 'PASSWORD_RECOVERY') setRecovery(true);
-      if (event === 'SIGNED_OUT') { setAuthError(null); setRecovery(false); queryClient.clear(); }
     });
     supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return;
+      if (!active || receivedAuthEvent) return;
+      const userId = data.session?.user.id ?? null;
+      if (sessionUser.current !== userId) { queryClient.clear(); sessionUser.current = userId; }
       if (error) setAuthError(authErrorMessage(error));
       setSession(data.session);
       setReady(true);
-    }).catch(() => { if (active) { setAuthError('Impossible de vérifier votre session.'); setReady(true); } });
+    }).catch(() => { if (active && !receivedAuthEvent) { setAuthError('Impossible de vérifier votre session.'); setReady(true); } });
     return () => { active = false; data.subscription.unsubscribe(); };
   }, [queryClient]);
   const profileQuery = useQuery({

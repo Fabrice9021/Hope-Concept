@@ -10,7 +10,7 @@ export default function Login() {
   const location = useLocation();
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, []);
   const requested = location.state?.returnTo;
-  const destination = typeof requested === 'string' && /^\/admin\/materiel\/[a-f0-9-]{36}$/i.test(requested) ? requested : '/admin';
+  const destination = typeof requested === 'string' && /^\/admin(?:\/[a-z0-9-]+)*$/i.test(requested) ? requested : '/admin';
   if (loading) return <div role="status" className="flex min-h-[70vh] items-center justify-center gap-3 text-sm text-muted-foreground"><LoaderCircle className="animate-spin text-primary" size={20} /> Vérification de votre connexion…</div>;
   if (recovery && session) return <Navigate to="/reset-password" replace />;
   if (session) return <AccessGuard roles={['admin', 'gestionnaire', 'photographe']}><Navigate to={destination} replace /></AccessGuard>;
