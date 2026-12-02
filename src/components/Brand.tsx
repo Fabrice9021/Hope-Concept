@@ -6,9 +6,9 @@ export function Brand({ compact = false }: { compact?: boolean }) {
   const studio = useStudioSettings().data || studioDefaults;
   const logo = logoUrl(studio.logo_path);
   return (
-    <Link to="/" aria-label={studio.nom + ', accueil'} className="inline-flex shrink-0 items-center gap-3">
-      {logo ? <img src={logo} alt={studio.nom} className={compact ? 'h-10 w-10 object-contain' : 'h-14 w-28 object-contain sm:h-16 sm:w-36'} /> : <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary"><Aperture size={25} strokeWidth={1.5} /></span>}
-      {!compact && !logo && <span><span className="block max-w-48 truncate font-[Manrope] text-sm font-extrabold tracking-[.13em]">{studio.nom}<span className="text-primary">.</span></span><span className="mt-0.5 block max-w-48 truncate text-[8px] font-medium uppercase tracking-[.18em] text-muted-foreground">{studio.slogan}</span></span>}
+    <Link to="/" aria-label={studio.nom + ', accueil'} className="inline-flex min-w-0 max-w-full items-center gap-3">
+      {logo ? <img src={logo} alt={studio.nom} className={compact ? 'h-10 w-10 shrink-0 object-contain' : 'h-14 w-28 shrink-0 object-contain sm:h-16 sm:w-36'} /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary"><Aperture size={25} strokeWidth={1.5} /></span>}
+      {!compact && !logo && <span className="min-w-0"><span className="block max-w-48 break-words font-[Manrope] text-sm font-extrabold tracking-[.13em]">{studio.nom}<span className="text-primary">.</span></span><span className="mt-0.5 block max-w-48 break-words text-[8px] font-medium uppercase tracking-[.18em] text-muted-foreground">{studio.slogan}</span></span>}
     </Link>
   );
 }
