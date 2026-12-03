@@ -23,7 +23,7 @@ Dans Authentication → URL Configuration → Redirect URLs, autorisez les URLs 
 
 ## Périmètre livré
 
-Étapes 0 à 4 : thème clair/sombre, portail d’accès sur `/`, site vitrine séparé sur `/studio`, layouts des quatre espaces, authentification de l’équipe, récupération de mot de passe, profils et accès par rôle.
+Étapes 0 à 4 : thème clair/sombre, accès authentifié depuis `/` (visiteur vers `/admin/login`, client actif vers `/client`, équipe autorisée vers `/admin` après validation), site vitrine séparé sur `/studio`, layouts des quatre espaces, authentification de l’équipe, récupération de mot de passe, profils et accès par rôle. Il n’y a pas de portail de cartes d’accès anonyme sur `/`.
 
 Module Matériel opérationnel sur `/admin/materiel` : 14 catégories et 11 équipements initiaux, cartes/tableau, recherche et filtres, fiches, fournisseurs, photos compressées et prise de photo, justificatifs privés, affectation aux comptes équipe, amortissement linéaire, journal automatique, interventions payantes, QR imprimables, CSV et impression PDF.
 
@@ -43,7 +43,13 @@ Livraison opérationnelle sur `/admin/albums`, raccordée aux clients et réserv
 
 Centre QR (`/admin/qr`) et Paramètres (`/admin/parametres`) opérationnels, admin uniquement : QR suivis, révocation, SVG/PNG, planches/affiches PDF, identité/logo, accès équipe et emails, taux/épargne, conservation et purge manuelle après grâce, journal immuable et exports. Voir `HOPE_ADMIN.md` pour les parcours, prérequis email/URLs Auth et origine de production des QR.
 
-La recherche biométrique n’est pas commencée : service et règles de consentement/conservation à définir ; aucun selfie collecté. La PWA et les compléments du tableau de bord hors de ces deux modules restent séparés. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
+PWA implémentée dans le code : installation, instructions par navigateur, avis réseau et mises à jour soumises à l’accord de l’utilisateur. Le worker de production conserve uniquement les icônes publiques et l’écran informatif hors connexion, jamais les données privées, sessions, API ou callbacks. Aucun envoi différé hors ligne ni notification push. L’installation et les mises à jour nécessitent une recette sur l’adresse HTTPS publiée, hors aperçu de développement.
+
+Le calendrier propose l’export ICS, les fiches de préparation et les devis imprimables ; les relances WhatsApp restent manuelles. Les devis envoyés ne sont pas archivés/acceptés électroniquement et aucun contrat signé n’est créé.
+
+La recherche biométrique n’est pas commencée : service et règles de consentement/conservation à définir ; aucun selfie collecté. Les illustrations éditoriales ne sont pas des photos du studio ni de clients.
+
+Voir `HOPE_RELEASE.md` pour les fonctions restantes, les dépendances de service, les tests par rôle et la recette de sauvegarde/restauration. Les descriptions de modules et anciennes vérifications ci-dessous ne prouvent pas l’état actuel du projet Supabase ni la réussite des parcours réels.
 
 ## Vérification manuelle
 

@@ -5,7 +5,7 @@
 - Administration : `/admin/clients`, `/admin/clients/:id`, `/admin/reservations`, accès admin/gestionnaire.
 - Connexion client : `/client/login`, téléphone +243 ou code STD-…, PIN à six chiffres. Les cartes QR préremplissent uniquement l’identifiant.
 - Espace client : prestations et reçus personnels sur `/client`, modification des coordonnées/consentements et du PIN sur `/client/profil`.
-- Catalogue et demandes publiques : `/studio#reservation`. `/` reste le portail d’accès, conformément à la demande du propriétaire.
+- Catalogue et demandes publiques : `/studio#reservation`. `/` exige une connexion et oriente vers l’espace autorisé ; aucun portail de cartes d’accès anonyme n’est proposé.
 
 ## Isolation du projet partagé
 
@@ -41,7 +41,11 @@ Une demande arrive dans `hope_booking_requests`, visible dans Réservations → 
 
 ## Livraison et prochaines étapes
 
-L’onglet Albums, les liens de livraison des prestations et les historiques sont raccordés au module Livraison. Les galeries d’événements et l’accès invités par code sont opérationnels ; voir `HOPE_DELIVERY.md`. La reconnaissance faciale n’est pas commencée (service et règles de consentement/conservation à définir). Centre QR et Paramètres (7) sont opérationnels ; les nouvelles cartes clients utilisent des QR suivis, sans PIN dans le QR. Voir `HOPE_ADMIN.md`. La PWA et les compléments de tableau de bord hors de ces deux modules restent séparés.
+L’onglet Albums, les liens de livraison des prestations et les historiques sont raccordés au module Livraison. Les galeries d’événements et l’accès invités par code sont opérationnels ; voir `HOPE_DELIVERY.md`. La reconnaissance faciale n’est pas commencée (service et règles de consentement/conservation à définir). Centre QR et Paramètres (7) sont opérationnels ; les nouvelles cartes clients utilisent des QR suivis, sans PIN dans le QR. Voir `HOPE_ADMIN.md`. La PWA est implémentée avec installation et mises à jour approuvées, sans cache métier ni notifications push.
+
+Les fiches de préparation, devis imprimables/PDF, export ICS et suivi commercial sont présents. Le devis est produit depuis les données actuelles : pas de numérotation commerciale persistante, de version envoyée archivée, d’acceptation électronique ou de contrat signé. Les relances préparent des messages WhatsApp à envoyer manuellement ; aucune échéance ni preuve d’envoi n’est enregistrée. Un solde restant ne signifie donc pas automatiquement un retard.
+
+Voir `HOPE_RELEASE.md` pour les critères de livraison des devis/contrats, relances automatiques, synchronisation calendrier et les tests réels après reconnexion Supabase.
 
 ## Vérifications
 
